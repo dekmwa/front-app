@@ -1,0 +1,16 @@
+<div class="dialog">
+  <mat-form-field>
+    <mat-label>Введите ФИО</mat-label>
+    <input matInput placeholder="ФИО" [(ngModel)]="student.fio">
+  </mat-form-field>
+  <!-- <br> -->
+  <mat-form-field>
+    <mat-label>Введите возраст</mat-label>
+    <input matInput placeholder="Возраст" [(ngModel)]="student.age">
+  </mat-form-field>
+  <!-- <br> -->
+  <div>
+    <button class="ok-button" matButton="elevated" (click)="onOk()">Update</button>
+    <button class="exit-button" matButton="elevated" (click)="onExit()">Отмена</button>
+  </div>
+</div>

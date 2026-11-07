@@ -1,0 +1,27 @@
+<section>
+  <div>
+    <table>
+      <tr>
+        <td>id</td>
+        <td>ФИО</td>
+        <td>Возраст</td>
+        <td colspan="2">Управление</td>
+      </tr>
+      @for (student of students(); track student.id) {
+        <tr>
+          <td>{{ student.id }}</td>
+          <td>{{ student.fio }}</td>
+          <td>{{ student.age }}</td>
+          <td><button class="table-button"
+            (click)="openUpdateStudentDialog(student)">Обновить</button></td>
+          <td><button class="table-button"
+            (click)="removeStudent(student.id)">Удалить</button></td>
+        </tr>
+      }
+    </table>
+  </div>
+  <div>
+    <button (click)="openAddStudentDialog()">Add</button>
+  </div>
+</section>
+
