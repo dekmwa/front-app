@@ -15,7 +15,7 @@ import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-s
 export class StudentTable {
   studentsService: StudentService;
   students = signal<Student[]>([]);
-  editingStudent: Student = { id: 1, fio: '', age: 20 };
+  editingStudent: Student = { id: 1, name: '', surname: '' };
   readonly dialog = inject(MatDialog);
   displayedColumns: string[] = ['id', 'fio', 'age', 'controls'];
 

@@ -15,7 +15,7 @@ import {MatButtonModule} from '@angular/material/button';
 })
 export class AddStudentDialog {
   dialogRef = inject(MatDialogRef<AddStudentDialog>);
-  student: Student = new Student(-1, '', 0);
+  student: Student = new Student(-1, '', '');
 
   onOk(): void {
     this.dialogRef.close(this.student);

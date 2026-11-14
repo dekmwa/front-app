@@ -1,15 +1,15 @@
 export class Student {
   id: number;
-  fio: string;
-  age: number;
+  name: string;
+  surname: string;
 
-  constructor(id: number, fio: string, age: number) {
+  constructor(id: number, name: string, surname: string) {
     this.id = Number(id);
-    this.fio = fio;
-    this.age = age;
+    this.name = name;
+    this.surname = surname;
   }
 
   static copy(student: Student) {
-    return new Student(student.id, student.fio, student.age);
+    return new Student(student.id, student.name, student.surname);
   }
 }
