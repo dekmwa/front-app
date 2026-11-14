@@ -11,16 +11,17 @@ import {MatTableDataSource, MatTableModule} from '@angular/material/table';
 import {MatPaginator, MatPaginatorModule, PageEvent} from '@angular/material/paginator';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatButtonModule} from '@angular/material/button';
 
 
 @Component({
-  imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatSortModule, MatPaginatorModule],
+  imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatSortModule, MatPaginatorModule, MatButtonModule],
   selector: 'app-students-mat-table',
   styleUrl: './students-mat-table.css',
   templateUrl: './students-mat-table.html',
 })
 export class StudentsMatTable {
-  displayedColumns: string[] = ['id', 'name', 'surname'];
+  displayedColumns: string[] = ['id', 'name', 'surname', 'actions'];
   studentsService: StudentService;
   studentsServiceMokky: StudentServiceMokky = inject(StudentServiceMokky);
   students: Student[] = [];
@@ -83,47 +84,38 @@ export class StudentsMatTable {
     this.refreshTable();
   }
 
-  addStudent(student: Student): void {
-    this.studentsService.addStudent(this.editingStudent);
-    this.refreshTable();
+  removeStudent(id: number): void {
+    // console.log(id);
+    this.studentsServiceMokky.removeStudent(id).subscribe(res => {
+      this.refreshTable();
+    });
   }
 
-    removeStudent(id: number): void {
-      // console.log(id);
-      this.studentsService.removeStudent(id);
-      this.refreshTable();
-    }
-
-    updateStudent(student: Student): void {
-      this.studentsService.updateStudent(this.editingStudent);
-      this.refreshTable();
-    }
-
-    openAddStudentDialog(): void {
-      let dialogRef = this.dialog.open(AddStudentDialog, {
-        data: this.editingStudent,
-        width: '400px'
-      });
-      dialogRef.afterClosed().subscribe(res => {
-        console.log(res);
-        if (res !== undefined) {
-          this.studentsService.addStudent(res);
+  openAddStudentDialog(): void {
+    let dialogRef = this.dialog.open(AddStudentDialog, {
+      data: this.editingStudent,
+      width: '400px'
+    });
+    dialogRef.afterClosed().subscribe(student => {
+      if (student !== undefined) {
+        this.studentsServiceMokky.addStudent(student).subscribe(res => {
           this.refreshTable();
-        }
-      });
-    }
+        });
+      }
+    });
+  }
 
-    openUpdateStudentDialog(student: Student): void {
-      let dialogRef = this.dialog.open(UpdateStudentDialog, {
-        data: student,
-        width: '400px'
-      });
-      dialogRef.afterClosed().subscribe(res => {
-        console.log(res);
-        if (res !== undefined) {
-          this.studentsService.updateStudent(res);
+  openUpdateStudentDialog(student: Student): void {
+    let dialogRef = this.dialog.open(UpdateStudentDialog, {
+      data: student,
+      width: '400px'
+    });
+    dialogRef.afterClosed().subscribe(student => {
+      if (student !== undefined) {
+        this.studentsServiceMokky.updateStudent(student).subscribe(res => {
           this.refreshTable();
-        }
-      });
-    }
+        });
+      }
+    });
+  }
 }

@@ -21,6 +21,14 @@ export class StudentServiceMokky {
     return this.http.post<Student>(`${this.baseUrl}/students`, student);
   }
 
+  updateStudent(student: Student): Observable<Student> {
+    return this.http.patch<Student>(`${this.baseUrl}/students/${student.id}`, student);
+  }
+
+  removeStudent(id: number): Observable<Student> {
+    return this.http.delete<Student>(`${this.baseUrl}/students/${id}`);
+  }
+
   test(): void {
     console.log("test запрос");
     this.http.get<Student[]>(`${this.baseUrl}/students`).subscribe((students) => {
