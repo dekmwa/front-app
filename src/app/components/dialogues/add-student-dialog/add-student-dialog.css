@@ -9,13 +9,13 @@ button {
 }
 
 .ok-button {
-  margin-right: 10px;
-  margin-left: auto;
+  margin-left: 19.5px;
+  margin-bottom: 10px;
 }
 
 .exit-button {
-  margin-right: auto;
-  margin-left: 10px;
+  margin-left: 145px;
+  margin-bottom: 10px;
 }
 
 input {

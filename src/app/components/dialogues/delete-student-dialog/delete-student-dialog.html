@@ -1,0 +1,11 @@
+<div class="dialog">
+  <div>
+    <span class="title-text text">Подтверждение удаления</span>
+    <span class="stud-data-text text">Имя: {{ student.name }}</span>
+    <span class="stud-data-text text">Фамилия: {{ student.surname }}</span>
+  </div>
+  <div>
+    <button class="ok-button" matButton="elevated" (click)="onOk()">Удалить</button>
+    <button class="exit-button" matButton="elevated" (click)="onExit()">Отмена</button>
+  </div>
+</div>

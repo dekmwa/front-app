@@ -1,0 +1,38 @@
+.dialog {
+  padding: 5px;
+}
+
+button {
+  width: 100px;
+}
+
+.ok-button {
+  margin-left: 19.5px;
+  margin-bottom: 10px;
+}
+
+.exit-button {
+  margin-left: 145px;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 200px;
+}
+
+.text {
+  margin-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  width: 90%;
+  font-size: 16px;
+}
+
+.title-text {
+  font-size: 20px;
+}
+
+.stud-data-text {
+  font-size: 18px;
+}

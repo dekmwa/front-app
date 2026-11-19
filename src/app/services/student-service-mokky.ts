@@ -9,7 +9,7 @@ export class StudentServiceMokky {
   http = inject(HttpClient);
 
   constructor() {
-    this.test();
+    // this.test();
   }
 
   getAllStudents(filter: string, sortRow: string, sortDir: string, pagPage: number, pagSize: number): Observable<any> {

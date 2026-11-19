@@ -5,6 +5,7 @@ import { Student } from '../../objects/Student'
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddStudentDialog } from '../dialogues/add-student-dialog/add-student-dialog';
+import { DeleteStudentDialog } from '../dialogues/delete-student-dialog/delete-student-dialog';
 import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-student-dialog';
 import {MatSort, Sort, MatSortModule} from '@angular/material/sort';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
@@ -99,6 +100,20 @@ export class StudentsMatTable {
     dialogRef.afterClosed().subscribe(student => {
       if (student !== undefined) {
         this.studentsServiceMokky.addStudent(student).subscribe(res => {
+          this.refreshTable();
+        });
+      }
+    });
+  }
+
+  openDeleteStudentDialog(student: Student): void {
+    let dialogRef = this.dialog.open(DeleteStudentDialog, {
+      data: student,
+      width: '400px'
+    });
+    dialogRef.afterClosed().subscribe(confirm => {
+      if (confirm) {
+        this.studentsServiceMokky.removeStudent(student.id).subscribe(res => {
           this.refreshTable();
         });
       }

@@ -1,6 +1,28 @@
 :host {
   display: block;
-  width: 70%;
+  width: 60%;
   margin-left: auto;
   margin-right: auto;
 }
+
+table {
+  width: 100%;
+}
+
+.mat-mdc-form-field {
+  font-size: 14px;
+  width: 100%;
+}
+
+td, th {
+  width: 25%;
+}
+
+/* .paginator-wrap {
+  display: block;
+  width: 50%;
+} */
+
+/* .add-button {
+  display: flex !important;
+} */
