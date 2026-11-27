@@ -13,8 +13,8 @@ export class StudentServiceMokky {
   }
 
   getAllStudents(filter: string, sortRow: string, sortDir: string, pagPage: number, pagSize: number): Observable<any> {
-    console.log(`${this.baseUrl}/students?sortBy=${sortDir == 'asc' ? '' : '-'}${sortRow}&page=${pagPage}&limit=${pagSize}`);
-    return this.http.get<any>(`${this.baseUrl}/students?sortBy=${sortDir == 'asc' ? '' : '-'}${sortRow}&page=${pagPage}&limit=${pagSize}`);
+    console.log(`${this.baseUrl}/students?sortBy=${sortDir == 'asc' ? '' : '-'}${sortRow}&page=${pagPage}&limit=${pagSize}&name=*${filter}`);
+    return this.http.get<any>(`${this.baseUrl}/students?sortBy=${sortDir == 'asc' ? '' : '-'}${sortRow}&page=${pagPage}&limit=${pagSize}&name=*${filter}`);
   }
 
   addStudent(student: Student): Observable<Student> {

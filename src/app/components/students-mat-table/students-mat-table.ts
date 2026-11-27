@@ -30,6 +30,7 @@ export class StudentsMatTable {
   readonly dialog = inject(MatDialog);
   dataSource: MatTableDataSource<Student>;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+
   filterText: string = '';
   sortRow: string = '';
   sortDir: string = '';
@@ -42,11 +43,6 @@ export class StudentsMatTable {
     this.dataSource = new MatTableDataSource();
 
     this.refreshTable();
-
-    // console.log(`mat-students-table:`);
-    // this.dataSource.data.forEach((element, index, array) => {
-    //   console.log(element);
-    // });
   }
 
   refreshTable(): void {
@@ -55,13 +51,9 @@ export class StudentsMatTable {
         this.dataSource.data = answer.items;
         this.paginator.length = answer.meta.total_items;
       });
-      // debugger
-
-      // console.log(this.students);
   }
 
   announceSortChange(sortState: Sort): void {
-    // console.log(`${sortState.active} ${sortState.direction}`);
     this.sortRow = sortState.active;
     this.sortDir = sortState.direction;
     this.refreshTable();
@@ -69,12 +61,10 @@ export class StudentsMatTable {
 
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.filterText = filterValue;
-    // console.log(filterValue);
 
-    // if (this.dataSource.paginator) {
-    //   this.dataSource.paginator.firstPage();
-    // }
+    this.filterText = filterValue;
+    this.paginator.firstPage();
+    this.pagPage = 1;
 
     this.refreshTable();
   }
@@ -85,14 +75,8 @@ export class StudentsMatTable {
     this.refreshTable();
   }
 
-  removeStudent(id: number): void {
-    // console.log(id);
-    this.studentsServiceMokky.removeStudent(id).subscribe(res => {
-      this.refreshTable();
-    });
-  }
-
   openAddStudentDialog(): void {
+
     let dialogRef = this.dialog.open(AddStudentDialog, {
       data: this.editingStudent,
       width: '400px'
