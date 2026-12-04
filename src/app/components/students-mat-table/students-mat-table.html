@@ -1,6 +1,6 @@
 <mat-form-field>
   <mat-label>Фильтр</mat-label>
-  <input matInput (keyup)="applyFilter($event)" placeholder="Id, Имя, Фамилия..." #input>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Начните вводить имя" #input>
 </mat-form-field>
 <div class="mat-shadow-2">
   <table mat-table [dataSource]="dataSource" matSort (matSortChange)="announceSortChange($event)">
