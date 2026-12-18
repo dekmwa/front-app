@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Группы: {{ data.fio }}</h2>
+
+<div mat-dialog-content class="dialog-content">
+    <div class="groups-list">
+        <div class="group-row" *ngFor="let g of groups">
+            <span>{{ g.group?.name }}</span>
+            <button matButton="elevated" (click)="unassign(g.group.id)">Убрать</button>
+        </div>
+        <div *ngIf="groups.length === 0" class="empty">Нет групп</div>
+    </div>
+</div>
+
+<div mat-dialog-actions>
+    <button matButton (click)="close()">Закрыть</button>
+</div>

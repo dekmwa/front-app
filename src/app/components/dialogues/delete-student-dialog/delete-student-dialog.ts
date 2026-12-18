@@ -1,36 +1,21 @@
-import { Component, inject, Inject, OnInit } from '@angular/core';
-import { Student } from '../../../objects/Student'
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatButtonModule} from '@angular/material/button';
+import { Component, Inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [FormsModule, MatInputModule, MatFormFieldModule,
-    MatButtonModule],
   selector: 'app-delete-student-dialog',
-  styleUrl: './delete-student-dialog.css',
+  standalone: true,
+  imports: [CommonModule, MatDialogModule, MatButtonModule],
   templateUrl: './delete-student-dialog.html',
+  styleUrl: './delete-student-dialog.css'
 })
-export class DeleteStudentDialog implements OnInit {
-  student: Student;
+export class DeleteStudentDialog {
+  constructor(
+    public dialogRef: MatDialogRef<DeleteStudentDialog>,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) { }
 
-  constructor(public dialogRef: MatDialogRef<DeleteStudentDialog>,
-    @Inject(MAT_DIALOG_DATA) public data: Student
-  ) {
-    this.student = data;
-  }
-
-  ngOnInit(): void {
-
-  }
-
-  onOk(): void {
-    this.dialogRef.close(true);
-  }
-
-  onExit(): void {
-    this.dialogRef.close();
-  }
+  confirm(): void { this.dialogRef.close(true); }
+  cancel(): void { this.dialogRef.close(false); }
 }

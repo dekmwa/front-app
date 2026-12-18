@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Добавить преподавателя</h2>
+
+<div mat-dialog-content class="dialog-content">
+    <mat-form-field>
+        <mat-label>Логин</mat-label>
+        <input matInput [(ngModel)]="data.username" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="data.email" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Пароль</mat-label>
+        <input matInput type="password" [(ngModel)]="data.password" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>ФИО</mat-label>
+        <input matInput [(ngModel)]="data.fio" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Телефон</mat-label>
+        <input matInput [(ngModel)]="data.phone" />
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+    <button matButton="elevated" (click)="ok()">Создать</button>
+    <button matButton (click)="cancel()">Отмена</button>
+</div>

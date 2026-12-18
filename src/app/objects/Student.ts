@@ -1,15 +1,8 @@
-export class Student {
-  id: number;
-  name: string;
-  surname: string;
-
-  constructor(id: number, name: string, surname: string) {
-    this.id = Number(id);
-    this.name = name;
-    this.surname = surname;
-  }
-
-  static copy(student: Student) {
-    return new Student(student.id, student.name, student.surname);
-  }
+export interface Student {
+  id?: number;
+  fio: string;
+  phone?: string;
+  group?: { id: number; name: string };
+  groupId?: number;
+  user?: { id: number; username: string; email: string; role: string };
 }

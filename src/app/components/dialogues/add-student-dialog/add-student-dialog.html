@@ -1,16 +1,38 @@
-<div class="dialog">
-  <mat-form-field>
-    <mat-label>Введите имя</mat-label>
-    <input matInput placeholder="Имя" [(ngModel)]="student.name">
-  </mat-form-field>
-  <!-- <br> -->
-  <mat-form-field>
-    <mat-label>Введите фамилию</mat-label>
-    <input matInput placeholder="Фамилия" [(ngModel)]="student.surname">
-  </mat-form-field>
-  <!-- <br> -->
-  <div>
-    <button class="ok-button" matButton="elevated" (click)="onOk()">Добавить</button>
-    <button class="exit-button" matButton="elevated" (click)="onExit()">Отмена</button>
-  </div>
+<h2 mat-dialog-title>Добавить студента</h2>
+
+<div mat-dialog-content class="dialog-content">
+    <mat-form-field>
+        <mat-label>Логин</mat-label>
+        <input matInput [(ngModel)]="data.username" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="data.email" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Пароль</mat-label>
+        <input matInput type="password" [(ngModel)]="data.password" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>ФИО</mat-label>
+        <input matInput [(ngModel)]="data.fio" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Телефон</mat-label>
+        <input matInput [(ngModel)]="data.phone" />
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>ID группы</mat-label>
+        <input matInput type="number" [(ngModel)]="data.groupId" />
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+    <button matButton="elevated" (click)="ok()">Создать</button>
+    <button matButton (click)="cancel()">Отмена</button>
 </div>

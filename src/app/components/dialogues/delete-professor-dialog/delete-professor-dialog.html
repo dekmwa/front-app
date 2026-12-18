@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Удалить преподавателя?</h2>
+
+<div mat-dialog-content>
+    Удалить преподавателя <b>{{ data.fio }}</b>?
+</div>
+
+<div mat-dialog-actions>
+    <button matButton="elevated" (click)="confirm()">Удалить</button>
+    <button matButton (click)="cancel()">Отмена</button>
+</div>

@@ -1,27 +1,24 @@
-import { Component, inject } from '@angular/core';
-import { Student } from '../../../objects/Student'
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [FormsModule, MatInputModule, MatFormFieldModule,
-    MatButtonModule],
   selector: 'app-add-student-dialog',
-  styleUrl: './add-student-dialog.css',
+  standalone: true,
+  imports: [CommonModule, FormsModule, MatDialogModule, MatInputModule, MatFormFieldModule, MatButtonModule],
   templateUrl: './add-student-dialog.html',
+  styleUrl: './add-student-dialog.css'
 })
 export class AddStudentDialog {
-  dialogRef = inject(MatDialogRef<AddStudentDialog>);
-  student: Student = new Student(-1, '', '');
+  constructor(
+    public dialogRef: MatDialogRef<AddStudentDialog>,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) { }
 
-  onOk(): void {
-    this.dialogRef.close(this.student);
-  }
-
-  onExit(): void {
-    this.dialogRef.close();
-  }
+  ok(): void { this.dialogRef.close(this.data); }
+  cancel(): void { this.dialogRef.close(); }
 }

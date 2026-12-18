@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Назначить группу</h2>
+
+<div mat-dialog-content class="dialog-content">
+    <mat-form-field>
+        <mat-label>ID группы</mat-label>
+        <input #groupIdInput matInput type="number" placeholder="1" />
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+    <button matButton="elevated" (click)="ok(+groupIdInput.value)">Подтвердить</button>
+    <button matButton (click)="cancel()">Отмена</button>
+</div>
