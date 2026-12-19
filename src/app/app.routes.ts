@@ -3,10 +3,16 @@ import { LoginComponent } from './components/login/login';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 import { AdminPage } from './components/admin-page/admin-page';
+import { ProfessorPage } from './components/professor-page/professor-page';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
+
+    {
+        path: 'professor', component: ProfessorPage,
+        canActivate: [authGuard, roleGuard(['ROLE_PROFESSOR'])]
+    },
 
     {
         path: 'admin', component: AdminPage,
