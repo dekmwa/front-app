@@ -13,6 +13,8 @@ import { StudentService } from '../../services/student-service';
 import { Student } from '../../objects/Student';
 import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-student-dialog';
 
+import { UserHeader } from '../user-header/user-header';
+
 @Component({
   selector: 'app-professor-page',
   standalone: true,
@@ -20,7 +22,7 @@ import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-s
     CommonModule, FormsModule,
     MatFormFieldModule, MatInputModule,
     MatTableModule, MatSortModule, MatPaginatorModule,
-    MatButtonModule, MatDialogModule
+    MatButtonModule, MatDialogModule, UserHeader
   ],
   templateUrl: './professor-page.html',
   styleUrl: './professor-page.css'
@@ -44,7 +46,7 @@ export class ProfessorPage {
   }
 
   refresh(): void {
-    this.studentService.getAll(
+    this.studentService.getByProfessorGroups(
       this.filterText, this.sortRow, this.sortDir, this.page, this.size
     ).subscribe(answer => {
       this.dataSource.data = answer.content;
@@ -76,7 +78,7 @@ export class ProfessorPage {
       width: '400px'
     });
     dialogRef.afterClosed().subscribe(dto => {
-      if (dto) this.studentService.update(student.id!, dto).subscribe(() => this.refresh());
+      if (dto) this.studentService.updateIfInProfessorGroups(student.id!, dto).subscribe(() => this.refresh());
     });
   }
 }

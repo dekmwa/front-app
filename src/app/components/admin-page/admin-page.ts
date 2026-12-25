@@ -26,6 +26,8 @@ import { DeleteProfessorDialog } from '../dialogues/delete-professor-dialog/dele
 import { AddGroupToProfessorDialog } from '../dialogues/add-group-to-professor-dialog/add-group-to-professor-dialog';
 import { ProfessorGroupsDialog } from '../dialogues/professor-groups-dialog/professor-groups-dialog';
 
+import { UserHeader } from '../user-header/user-header';
+
 @Component({
   selector: 'app-admin-page',
   standalone: true,
@@ -33,7 +35,7 @@ import { ProfessorGroupsDialog } from '../dialogues/professor-groups-dialog/prof
     CommonModule, FormsModule,
     MatFormFieldModule, MatInputModule,
     MatTableModule, MatSortModule, MatPaginatorModule,
-    MatButtonModule, MatDialogModule
+    MatButtonModule, MatDialogModule, UserHeader
   ],
   templateUrl: './admin-page.html',
   styleUrl: './admin-page.css'

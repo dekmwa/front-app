@@ -14,6 +14,8 @@ import { AuthService } from '../../services/auth-service';
 import { Student } from '../../objects/Student';
 import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-student-dialog';
 
+import { UserHeader } from '../user-header/user-header';
+
 @Component({
   selector: 'app-student-page',
   standalone: true,
@@ -21,7 +23,7 @@ import { UpdateStudentDialog } from '../dialogues/update-student-dialog/update-s
     CommonModule, FormsModule,
     MatFormFieldModule, MatInputModule,
     MatTableModule, MatSortModule, MatPaginatorModule,
-    MatButtonModule, MatDialogModule
+    MatButtonModule, MatDialogModule, UserHeader
   ],
   templateUrl: './student-page.html',
   styleUrl: './student-page.css'
@@ -48,7 +50,7 @@ export class StudentPage {
   }
 
   refresh(): void {
-    this.studentService.getAll(
+    this.studentService.getGroupmates(
       this.filterText, this.sortRow, this.sortDir, this.page, this.size
     ).subscribe(answer => {
       this.dataSource.data = answer.content;
@@ -86,7 +88,7 @@ export class StudentPage {
       width: '400px'
     });
     dialogRef.afterClosed().subscribe(dto => {
-      if (dto) this.studentService.update(student.id!, dto).subscribe(() => this.refresh());
+      if (dto) this.studentService.updateYourself(student.id!, dto).subscribe(() => this.refresh());
     });
   }
 }

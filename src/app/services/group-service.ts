@@ -6,7 +6,7 @@ import { Group } from '../objects/Group';
 @Injectable({ providedIn: 'root' })
 export class GroupService {
     private http = inject(HttpClient);
-    private baseUrl = "http://localhost:8080";
+    private baseUrl = 'http://localhost:8080';
 
     getAll(filter: string, sortCol: string, sortDir: string,
         pageNumber: number, pageSize: number): Observable<any> {
